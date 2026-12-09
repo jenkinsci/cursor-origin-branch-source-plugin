@@ -13,7 +13,7 @@ import java.util.Base64;
 import java.util.List;
 import jenkins.scm.api.SCMFile;
 
-/** Represents a file or directory in a Cursor Origin repository. */
+/** Represents a file or directory in a Grok Origin repository. */
 class OriginSCMFile extends SCMFile {
 
     private final OriginServiceApi api;

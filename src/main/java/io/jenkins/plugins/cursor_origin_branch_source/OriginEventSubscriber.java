@@ -3,7 +3,7 @@ package io.jenkins.plugins.cursor_origin_branch_source;
 import hudson.ExtensionPoint;
 
 /**
- * Extension point for receiving verified Cursor Origin webhook events.
+ * Extension point for receiving verified Grok Origin webhook events.
  *
  * <p>Implement this interface and annotate with {@link hudson.Extension} to receive
  * {@link OriginWebhookEvent}s dispatched by {@link OriginWebhookEndpoint}.

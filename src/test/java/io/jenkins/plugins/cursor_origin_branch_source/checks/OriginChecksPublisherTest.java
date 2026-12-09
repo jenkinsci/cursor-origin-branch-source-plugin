@@ -67,12 +67,11 @@ class OriginChecksPublisherTest extends MockOriginServerTestBase {
         assertThat(checkRun.getExternalId(), is("widgets/main#3"));
         assertThat(checkRun.getDetailsUrl(), is(RUN_URL));
         assertThat(
-                consoleLog(),
-                containsString("Cursor Origin check (name: Jenkins, status: queued) has been published."));
+                consoleLog(), containsString("Grok Origin check (name: Jenkins, status: queued) has been published."));
     }
 
     /**
-     * Cursor Origin rejects a conclusion reported before the check run has completed, so the mock
+     * Grok Origin rejects a conclusion reported before the check run has completed, so the mock
      * server would answer 400 if the publisher passed one on.
      */
     @Test
@@ -251,7 +250,7 @@ class OriginChecksPublisherTest extends MockOriginServerTestBase {
         MockOriginServer.MockCheckRun checkRun = mockServer.checkRun(OWNER, REPOSITORY, "Jenkins");
         assertThat(checkRun.getStatus(), is("completed"));
         assertThat(checkRun.getAnnotations(), is(empty()));
-        assertThat(consoleLog(), containsString("Failed publishing 1 annotations of Cursor Origin check 'Jenkins'"));
+        assertThat(consoleLog(), containsString("Failed publishing 1 annotations of Grok Origin check 'Jenkins'"));
     }
 
     /** A failure to report must never fail the build that is being reported on. */
@@ -264,7 +263,7 @@ class OriginChecksPublisherTest extends MockOriginServerTestBase {
                 .withStatus(ChecksStatus.QUEUED)
                 .build());
 
-        assertThat(consoleLog(), containsString("Failed publishing Cursor Origin checks"));
+        assertThat(consoleLog(), containsString("Failed publishing Grok Origin checks"));
         assertThat(mockServer.checkRuns(OWNER, REPOSITORY), is(empty()));
     }
 
@@ -315,7 +314,7 @@ class OriginChecksPublisherTest extends MockOriginServerTestBase {
 
     private OriginChecksPublisher createPublisher(Run run, String repository) {
         PluginLogger logger =
-                new PluginLogger(new PrintStream(console, true, StandardCharsets.UTF_8), "Cursor Origin Checks");
+                new PluginLogger(new PrintStream(console, true, StandardCharsets.UTF_8), "Grok Origin Checks");
         return new OriginChecksPublisher(createContext(run, repository), logger);
     }
 

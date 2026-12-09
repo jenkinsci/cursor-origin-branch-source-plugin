@@ -143,7 +143,7 @@ public class OriginSCMNavigator extends SCMNavigator {
 
         @Override
         public String getDisplayName() {
-            return "Cursor Origin";
+            return "Grok Origin";
         }
 
         @Override

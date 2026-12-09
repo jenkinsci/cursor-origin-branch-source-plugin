@@ -6,7 +6,7 @@ import edu.umd.cs.findbugs.annotations.NonNull;
 import java.time.Instant;
 
 /**
- * Carries a verified Cursor Origin webhook delivery to {@link OriginEventSubscriber} instances.
+ * Carries a verified Grok Origin webhook delivery to {@link OriginEventSubscriber} instances.
  *
  * @param eventType      event type slug, e.g. {@code "repository.pushed"} or {@code "pull_request.created"}
  * @param payload        raw event payload node from the webhook envelope's {@code event.payload} field

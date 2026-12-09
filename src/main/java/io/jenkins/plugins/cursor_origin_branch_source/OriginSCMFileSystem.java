@@ -18,7 +18,7 @@ import jenkins.scm.api.SCMRevision;
 import jenkins.scm.api.SCMSource;
 import jenkins.scm.api.SCMSourceDescriptor;
 
-/** {@link SCMFileSystem} for Cursor Origin, enabling lightweight checkout of {@code Jenkinsfile}. */
+/** {@link SCMFileSystem} for Grok Origin, enabling lightweight checkout of {@code Jenkinsfile}. */
 class OriginSCMFileSystem extends SCMFileSystem {
 
     private final OriginServiceApi api;

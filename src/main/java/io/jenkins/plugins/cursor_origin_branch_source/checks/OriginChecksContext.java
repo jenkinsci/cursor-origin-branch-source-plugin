@@ -13,7 +13,7 @@ import java.util.Optional;
 import jenkins.scm.api.SCMSourceOwner;
 
 /**
- * The Cursor Origin coordinates a check run is published with: which repository, which commit, which
+ * The Grok Origin coordinates a check run is published with: which repository, which commit, which
  * credentials, and how the reported check relates to the Jenkins build that produced it.
  *
  * <p>A context always belongs to a build, and the commit it reports against is the one recorded on
@@ -60,14 +60,14 @@ class OriginChecksContext {
         if (source.isEmpty()) {
             return false;
         }
-        PluginLogger logger = new PluginLogger(listener.getLogger(), "Cursor Origin Checks");
+        PluginLogger logger = new PluginLogger(listener.getLogger(), "Grok Origin Checks");
         String credentialsId = source.get().getCredentialsId();
         if (credentialsId == null || credentialsId.isBlank()) {
-            logger.log("No credentials configured on the Cursor Origin SCM source");
+            logger.log("No credentials configured on the Grok Origin SCM source");
             return false;
         }
         if (scmFacade.findCredentials(job, credentialsId).isEmpty()) {
-            logger.log("No Cursor Origin app credentials found with id: '%s'", credentialsId);
+            logger.log("No Grok Origin app credentials found with id: '%s'", credentialsId);
             return false;
         }
         if (sha == null || sha.isBlank()) {
@@ -91,7 +91,7 @@ class OriginChecksContext {
         return resolveSource()
                 .map(OriginSCMSource::getRepoOwner)
                 .orElseThrow(() ->
-                        new IllegalStateException("No Cursor Origin SCM source found for job: " + job.getFullName()));
+                        new IllegalStateException("No Grok Origin SCM source found for job: " + job.getFullName()));
     }
 
     @NonNull
@@ -99,7 +99,7 @@ class OriginChecksContext {
         return resolveSource()
                 .map(OriginSCMSource::getRepository)
                 .orElseThrow(() ->
-                        new IllegalStateException("No Cursor Origin SCM source found for job: " + job.getFullName()));
+                        new IllegalStateException("No Grok Origin SCM source found for job: " + job.getFullName()));
     }
 
     /** The Jenkins URL that a check run without its own details URL links to. */
@@ -154,11 +154,11 @@ class OriginChecksContext {
         String credentialsId = resolveSource()
                 .map(OriginSCMSource::getCredentialsId)
                 .orElseThrow(() ->
-                        new IllegalStateException("No Cursor Origin SCM source found for job: " + job.getFullName()));
+                        new IllegalStateException("No Grok Origin SCM source found for job: " + job.getFullName()));
         OriginAppCredentials credentials = scmFacade
                 .findCredentials(job, credentialsId)
                 .orElseThrow(() ->
-                        new IllegalStateException("No Cursor Origin app credentials found with id: " + credentialsId));
+                        new IllegalStateException("No Grok Origin app credentials found with id: " + credentialsId));
         return credentials.api();
     }
 

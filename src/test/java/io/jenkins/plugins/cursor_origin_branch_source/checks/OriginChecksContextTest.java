@@ -120,7 +120,7 @@ class OriginChecksContextTest {
 
     /**
      * The checks API asks every factory about every build, so a build that has nothing to do with
-     * Cursor Origin must be declined without a word in its log.
+     * Grok Origin must be declined without a word in its log.
      */
     @Test
     void isNotValidAndSaysNothingForAJobWithoutAnOriginSource() {
@@ -140,7 +140,7 @@ class OriginChecksContextTest {
         FakeOriginSCMFacade facade = facadeWithSource(source);
 
         assertThat(OriginChecksContext.fromRun(run, URL, facade).isValid(listener()), is(false));
-        assertThat(buildLog(), containsString("No credentials configured on the Cursor Origin SCM source"));
+        assertThat(buildLog(), containsString("No credentials configured on the Grok Origin SCM source"));
     }
 
     @Test
@@ -150,7 +150,7 @@ class OriginChecksContextTest {
         FakeOriginSCMFacade facade = facadeWithSource(createSource());
 
         assertThat(OriginChecksContext.fromRun(run, URL, facade).isValid(listener()), is(false));
-        assertThat(buildLog(), containsString("No Cursor Origin app credentials found with id: 'origin-creds'"));
+        assertThat(buildLog(), containsString("No Grok Origin app credentials found with id: 'origin-creds'"));
     }
 
     @Test

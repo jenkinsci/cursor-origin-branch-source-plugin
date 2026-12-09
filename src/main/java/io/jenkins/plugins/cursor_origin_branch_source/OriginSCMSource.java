@@ -128,7 +128,7 @@ public class OriginSCMSource extends AbstractGitSCMSource {
             throw new IOException("No credentials found with id: " + credentialsId);
         }
         listener.getLogger()
-                .println("Connecting to Cursor Origin using app credentials: " + CredentialsNameProvider.name(creds));
+                .println("Connecting to Grok Origin using app credentials: " + CredentialsNameProvider.name(creds));
         OriginServiceApi api = creds.api();
 
         try (OriginSCMSourceRequest request = new OriginSCMSourceContext(criteria, observer)
@@ -337,7 +337,7 @@ public class OriginSCMSource extends AbstractGitSCMSource {
 
         @Override
         public String getDisplayName() {
-            return "Cursor Origin";
+            return "Grok Origin";
         }
 
         @Override

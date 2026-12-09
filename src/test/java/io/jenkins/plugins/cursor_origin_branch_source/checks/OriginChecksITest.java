@@ -243,7 +243,7 @@ class OriginChecksITest extends MockOriginServerTestBase {
     }
 
     /**
-     * A valid signature only proves Cursor Origin sent the delivery, not that the {@code externalId}
+     * A valid signature only proves Grok Origin sent the delivery, not that the {@code externalId}
      * it carries belongs to the repository it names. Any repository the app is installed on can put an
      * arbitrary {@code externalId} on one of its own check runs and rerequest it, so a check run from
      * an unrelated repository must not be able to rerun this job.

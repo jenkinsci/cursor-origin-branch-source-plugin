@@ -83,7 +83,7 @@ class OriginChecksDetailsTest {
         assertThat(details.getConclusion().map(CheckRunInput.ConclusionEnum::getValue), is(Optional.of(expected)));
     }
 
-    /** Cursor Origin rejects a conclusion on a check run that has not completed. */
+    /** Grok Origin rejects a conclusion on a check run that has not completed. */
     @Test
     void conclusionIsOmittedWhileTheCheckIsStillRunning() {
         OriginChecksDetails details = new OriginChecksDetails(new ChecksDetails.ChecksDetailsBuilder()
@@ -424,7 +424,7 @@ class OriginChecksDetailsTest {
                 contains(expected));
     }
 
-    /** Cursor Origin only accepts a column range that stays within one line. */
+    /** Grok Origin only accepts a column range that stays within one line. */
     @Test
     void columnsOfAMultiLineAnnotationAreDropped() {
         OriginChecksDetails details = new OriginChecksDetails(new ChecksDetails.ChecksDetailsBuilder()

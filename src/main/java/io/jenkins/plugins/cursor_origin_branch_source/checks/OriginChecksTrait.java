@@ -12,7 +12,7 @@ import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 
 /**
- * Trait that configures how build status is reported to Cursor Origin as a check run.
+ * Trait that configures how build status is reported to Grok Origin as a check run.
  *
  * <p>Checks are published without this trait too, so the trait only overrides the defaults — which
  * currently means the one thing it can do is stop them being published. The display name is
@@ -42,7 +42,7 @@ public class OriginChecksTrait extends SCMSourceTrait implements OriginChecksCon
 
         @Override
         public String getDisplayName() {
-            return "Cursor Origin checks configuration";
+            return "Grok Origin checks configuration";
         }
 
         @Override

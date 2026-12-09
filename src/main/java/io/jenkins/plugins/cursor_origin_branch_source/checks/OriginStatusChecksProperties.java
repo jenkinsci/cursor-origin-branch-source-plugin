@@ -5,7 +5,7 @@ import hudson.model.Job;
 import io.jenkins.plugins.checks.status.AbstractStatusChecksProperties;
 
 /**
- * Drives the checks API's automatic build status check for Cursor Origin backed jobs.
+ * Drives the checks API's automatic build status check for Grok Origin backed jobs.
  *
  * <p>Without this extension the checks API publishes nothing on its own: only explicit
  * {@code publishChecks} and {@code withChecks} calls from a pipeline would reach the publisher.
