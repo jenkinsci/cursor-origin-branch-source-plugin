@@ -58,7 +58,7 @@ class OriginSCMFacade {
         return Optional.empty();
     }
 
-    /** Looks up the Cursor Origin app credentials that {@code job}'s source is configured with. */
+    /** Looks up the Grok Origin app credentials that {@code job}'s source is configured with. */
     Optional<OriginAppCredentials> findCredentials(@NonNull Job<?, ?> job, @CheckForNull String credentialsId) {
         if (credentialsId == null || credentialsId.isBlank()) {
             return Optional.empty();

@@ -19,7 +19,7 @@ import jenkins.scm.api.SCMSource;
 import jenkins.scm.api.SCMSourceEvent;
 
 /**
- * Translates verified Cursor Origin webhook events into SCM API head/source events that drive
+ * Translates verified Grok Origin webhook events into SCM API head/source events that drive
  * multibranch project indexing and build triggering.
  */
 @Extension

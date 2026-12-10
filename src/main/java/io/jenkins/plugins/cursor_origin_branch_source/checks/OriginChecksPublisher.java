@@ -22,7 +22,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Publishes checks to Cursor Origin.
+ * Publishes checks to Grok Origin.
  *
  * <p>Origin upserts a check run on {@code (repository, head SHA, suite key, check key)}, so each
  * publish is a single self-contained request: there is no create-then-update distinction and no need
@@ -79,7 +79,7 @@ class OriginChecksPublisher extends ChecksPublisher {
             originDetails.getSizeLimitWarnings().forEach(warning -> buildLogger.log("%s", warning));
 
             buildLogger.log(
-                    "Cursor Origin check (name: %s, status: %s) has been published.",
+                    "Grok Origin check (name: %s, status: %s) has been published.",
                     originDetails.getName(), originDetails.getStatus().getValue());
             SYSTEM_LOGGER.fine(() -> sanitize(String.format(
                     "Published check for repo: %s/%s, sha: %s, job: %s, name: %s, status: %s",
@@ -95,18 +95,18 @@ class OriginChecksPublisher extends ChecksPublisher {
         }
     }
 
-    /** Cursor Origin has no equivalent of the checks API's actions or images, so those are dropped. */
+    /** Grok Origin has no equivalent of the checks API's actions or images, so those are dropped. */
     private void logUnsupportedParts(ChecksDetails details) {
         if (!details.getActions().isEmpty()) {
             SYSTEM_LOGGER.fine(() -> String.format(
-                    "Cursor Origin does not support check actions; dropped %d of them.",
+                    "Grok Origin does not support check actions; dropped %d of them.",
                     details.getActions().size()));
         }
         details.getOutput()
                 .map(ChecksOutput::getChecksImages)
                 .filter(images -> !images.isEmpty())
                 .ifPresent(images -> SYSTEM_LOGGER.fine(() -> String.format(
-                        "Cursor Origin does not support check images; dropped %d of them.", images.size())));
+                        "Grok Origin does not support check images; dropped %d of them.", images.size())));
     }
 
     private CheckSuiteInput createSuite() {
@@ -156,8 +156,7 @@ class OriginChecksPublisher extends ChecksPublisher {
         String checkRunId =
                 response.getCheckRun() == null ? null : response.getCheckRun().getId();
         if (checkRunId == null || checkRunId.isBlank()) {
-            buildLogger.log(
-                    "Cursor Origin did not return a check-run id; skipping %d annotations.", annotations.size());
+            buildLogger.log("Grok Origin did not return a check-run id; skipping %d annotations.", annotations.size());
             return;
         }
 
@@ -170,7 +169,7 @@ class OriginChecksPublisher extends ChecksPublisher {
         int capacity = MAX_ANNOTATIONS_PER_CHECK_RUN - alreadyPublished;
         if (pending.size() > capacity) {
             buildLogger.log(
-                    "Cursor Origin stores at most %d annotations per check run; dropping %d of %d annotations of check '%s'.",
+                    "Grok Origin stores at most %d annotations per check run; dropping %d of %d annotations of check '%s'.",
                     MAX_ANNOTATIONS_PER_CHECK_RUN, pending.size() - capacity, annotations.size(), details.getName());
             pending = pending.subList(0, Math.max(capacity, 0));
         }
@@ -186,7 +185,7 @@ class OriginChecksPublisher extends ChecksPublisher {
                         new OriginServiceCreateCheckRunAnnotationsRequest().annotations(List.copyOf(batch)));
             } catch (ApiException e) {
                 String message = String.format(
-                        "Failed publishing %d annotations of Cursor Origin check '%s': ",
+                        "Failed publishing %d annotations of Grok Origin check '%s': ",
                         batch.size(), details.getName());
                 SYSTEM_LOGGER.log(Level.WARNING, sanitize(message), e);
                 buildLogger.log("%s", message + e.getMessage());
@@ -221,7 +220,7 @@ class OriginChecksPublisher extends ChecksPublisher {
      * on one line. The identity goes in at {@code WARNING} and the payload at {@code FINE}.
      */
     private void logFailure(ChecksDetails details, Exception e) {
-        String message = "Failed publishing Cursor Origin checks: ";
+        String message = "Failed publishing Grok Origin checks: ";
         SYSTEM_LOGGER.log(
                 Level.WARNING,
                 sanitize(message + details.getName().orElse("(unnamed)") + " " + details.getStatus()),

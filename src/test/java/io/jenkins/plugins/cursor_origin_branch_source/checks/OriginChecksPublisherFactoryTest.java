@@ -46,7 +46,7 @@ class OriginChecksPublisherFactoryTest {
         assertThat(publisher.orElseThrow(), is(instanceOf(OriginChecksPublisher.class)));
     }
 
-    /** Declining a job that has nothing to do with Cursor Origin is part of the checks API contract. */
+    /** Declining a job that has nothing to do with Grok Origin is part of the checks API contract. */
     @Test
     void declinesAJobThatIsNotOriginBacked() {
         FakeJob job = fakeJob();
@@ -85,7 +85,7 @@ class OriginChecksPublisherFactoryTest {
 
         createFactory(facade).createPublisher(run, listener());
 
-        assertThat(consoleLog(), containsString("No Cursor Origin app credentials found with id: 'origin-creds'"));
+        assertThat(consoleLog(), containsString("No Grok Origin app credentials found with id: 'origin-creds'"));
     }
 
     @Test
@@ -96,7 +96,7 @@ class OriginChecksPublisherFactoryTest {
 
         createFactory(facade).createPublisher(run, listener());
 
-        assertThat(consoleLog(), is(not(containsString("Job does not use a Cursor Origin SCM source"))));
+        assertThat(consoleLog(), is(not(containsString("Job does not use a Grok Origin SCM source"))));
     }
 
     private OriginChecksPublisherFactory createFactory(OriginSCMFacade facade) {

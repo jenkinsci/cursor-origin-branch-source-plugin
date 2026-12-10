@@ -7,7 +7,7 @@ import hudson.model.Run;
 
 /**
  * Extension point for strategies that can rerun a Jenkins build in response to a
- * {@code repository.check_run.rerequested} webhook from Cursor Origin.
+ * {@code repository.check_run.rerequested} webhook from Grok Origin.
  *
  * <p>Implementations advertise whether a given run is rerunnable and perform the scheduling. The
  * publisher queries all registered handlers to decide whether to set {@code isRerequestable} on a

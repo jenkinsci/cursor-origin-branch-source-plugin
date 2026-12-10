@@ -51,7 +51,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Minimal in-memory simulation of the Cursor Origin REST API for use in tests.
+ * Minimal in-memory simulation of the Grok Origin REST API for use in tests.
  *
  * <p>The server handles real JWT-based authentication: the test registers the app's Ed25519 public
  * key, the server verifies incoming app-JWTs on the token-exchange endpoint, and issues signed
@@ -70,7 +70,7 @@ public class MockOriginServer implements Closeable {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    /** Cursor Origin accepts 1-25 annotations per request and stores at most 100 per check run. */
+    /** Grok Origin accepts 1-25 annotations per request and stores at most 100 per check run. */
     private static final int MIN_ANNOTATION_BATCH = 1;
 
     private static final int MAX_ANNOTATION_BATCH = 25;
@@ -130,7 +130,7 @@ public class MockOriginServer implements Closeable {
             String level, String message, String title, String path, Integer startLine, Integer endLine) {}
 
     /**
-     * A check run as reported by the plugin. Cursor Origin upserts on
+     * A check run as reported by the plugin. Grok Origin upserts on
      * {@code (repository, head SHA, suite key, check key)}, so repeated reports of the same check
      * update the same instance and are recorded in {@link #reportedStates()}.
      *
@@ -693,7 +693,7 @@ public class MockOriginServer implements Closeable {
     }
 
     /**
-     * Signs and delivers a webhook event to the given URL, emulating the Cursor Origin server.
+     * Signs and delivers a webhook event to the given URL, emulating the Grok Origin server.
      *
      * @param hookUrl destination URL (e.g. Jenkins root + "cursor-origin-webhook/")
      * @param appId app ID for the envelope
@@ -881,7 +881,7 @@ public class MockOriginServer implements Closeable {
     }
 
     /**
-     * Cursor Origin matches a repeated report on {@code (head SHA, suite key, check key)}; the
+     * Grok Origin matches a repeated report on {@code (head SHA, suite key, check key)}; the
      * repository is implicit in the path. Documented on {@code POST .../check-runs} in the spec.
      */
     private MockCheckRun upsertCheckRun(MockRepo repo, String headSha, String suiteKey, String suiteName, String key) {

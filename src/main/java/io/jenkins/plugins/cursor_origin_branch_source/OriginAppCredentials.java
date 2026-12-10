@@ -282,7 +282,7 @@ public class OriginAppCredentials extends BaseStandardCredentials implements Sta
                     + " expiresAt=" + token.getExpiresAt());
             return token.getToken();
         } catch (ApiException e) {
-            throw new RuntimeException("Failed to mint Cursor Origin installation token", e);
+            throw new RuntimeException("Failed to mint Grok Origin installation token", e);
         }
     }
 
@@ -394,15 +394,15 @@ public class OriginAppCredentials extends BaseStandardCredentials implements Sta
 
         @Override
         public String getDisplayName() {
-            return "Cursor Origin App";
+            return "Grok Origin App";
         }
 
         @Override
         public String getDescription() {
-            return "Allow authentication to Cursor Origin repositories as an app.";
+            return "Allow authentication to Grok Origin repositories as an app.";
         }
 
-        // could override getIconClassName but Ionicons will not have the Cursor icon
+        // could override getIconClassName but Ionicons will not have the Grok icon
 
         @POST
         public ListBoxModel doFillInstallationIdItems(

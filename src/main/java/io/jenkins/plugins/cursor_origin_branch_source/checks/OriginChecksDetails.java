@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Translates the SCM neutral {@link ChecksDetails} of the checks API into the Cursor Origin check-run
+ * Translates the SCM neutral {@link ChecksDetails} of the checks API into the Grok Origin check-run
  * shapes.
  *
  * <p>The translation is not lossless: Origin has no equivalent of the checks API's images or actions,

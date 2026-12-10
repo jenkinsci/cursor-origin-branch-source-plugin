@@ -3,7 +3,7 @@ package io.jenkins.plugins.cursor_origin_branch_source.checks;
 import hudson.model.Job;
 
 /**
- * How a job wants its Cursor Origin checks reported.
+ * How a job wants its Grok Origin checks reported.
  *
  * <p>Implemented by {@link OriginChecksTrait} so that the settings can be configured per SCM source,
  * and by {@link DefaultOriginChecksConfigurations} for jobs whose source has no such trait.

@@ -1,6 +1,6 @@
-This project uses https://cursor.com/docs/api/origin.
-The Cursor Origin API is likely newer than your training data—do not guess at API details from memory.
-Always fetch the LLM-friendly index https://cursor.com/docs/api/origin/llms.txt or the complete reference https://cursor.com/docs/api/origin/llms-full.txt before making any claims about endpoints, request/response shapes, or authentication requirements.
+This project uses https://docs.grok.com/build/agents-window/api/origin.
+The Grok Origin API is likely newer than your training data—do not guess at API details from memory.
+Always fetch the LLM-friendly index https://docs.grok.com/build/agents-window/api/origin/llms.txt or the complete reference https://docs.grok.com/build/agents-window/api/origin/llms-full.txt before making any claims about endpoints, request/response shapes, or authentication requirements.
 
 Import classes at the top of the file rather than using fully-qualified names inline.
 

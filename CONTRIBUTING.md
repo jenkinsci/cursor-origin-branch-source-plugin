@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving the Cursor Origin Branch Source plugin.
+Thanks for your interest in improving the Grok Origin Branch Source plugin.
 
 ## Jenkins contribution guidelines
 
@@ -17,7 +17,7 @@ Security vulnerabilities must **not** be reported as GitHub issues — follow th
 ## This plugin is deliberately opinionated
 
 The plugin aims to make the common case work well: running CI on
-[Cursor Origin](https://cursor.com/docs/origin) repositories with multibranch Pipelines and
+[Grok Origin](https://docs.grok.com/build/agents-window/origin) repositories with multibranch Pipelines and
 organization folders, reporting results back via the Checks API.
 
 To keep the plugin maintainable and its behaviour predictable, it is intentionally opinionated.
@@ -78,6 +78,6 @@ Notes for pull requests:
   review separately.
 - Import classes at the top of the file rather than using fully-qualified names inline.
 - Update `README.adoc` when you change user-visible behaviour or configuration.
-- The Cursor Origin API is in early beta and changes. Verify any assumption against the
-  [Origin API reference](https://cursor.com/docs/api/origin) rather than relying on memory, and
+- The Grok Origin API is in early beta and changes. Verify any assumption against the
+  [Origin API reference](https://docs.grok.com/build/agents-window/api/origin) rather than relying on memory, and
   mention in the pull request which API behaviour you observed.

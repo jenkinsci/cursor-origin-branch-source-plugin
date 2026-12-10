@@ -11,7 +11,7 @@ import java.util.Optional;
 import org.jenkinsci.plugins.displayurlapi.DisplayURLProvider;
 
 /**
- * Provides a {@link ChecksPublisher} for jobs backed by a Cursor Origin SCM source.
+ * Provides a {@link ChecksPublisher} for jobs backed by a Grok Origin SCM source.
  *
  * <p>The checks API asks every registered factory in turn and uses the first one that claims the job,
  * so declining a job that is not Origin backed is part of the contract rather than an error, and stays
@@ -46,6 +46,6 @@ public class OriginChecksPublisherFactory extends ChecksPublisherFactory {
             return Optional.empty();
         }
         return Optional.of(
-                new OriginChecksPublisher(context, new PluginLogger(listener.getLogger(), "Cursor Origin Checks")));
+                new OriginChecksPublisher(context, new PluginLogger(listener.getLogger(), "Grok Origin Checks")));
     }
 }

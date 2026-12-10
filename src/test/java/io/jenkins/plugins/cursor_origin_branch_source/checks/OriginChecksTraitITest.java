@@ -22,7 +22,7 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 @WithJenkins
 class OriginChecksTraitITest {
 
-    /** The trait must be offered on Cursor Origin sources so that its settings can be configured. */
+    /** The trait must be offered on Grok Origin sources so that its settings can be configured. */
     @Test
     void isOfferedAsATraitOfAnOriginSource(JenkinsRule r) {
         OriginSCMSource.DescriptorImpl sourceDescriptor =
@@ -58,7 +58,7 @@ class OriginChecksTraitITest {
     }
 
     /**
-     * The checks API asks every factory in turn; a job that has nothing to do with Cursor Origin must
+     * The checks API asks every factory in turn; a job that has nothing to do with Grok Origin must
      * be left to the other providers.
      */
     @Test

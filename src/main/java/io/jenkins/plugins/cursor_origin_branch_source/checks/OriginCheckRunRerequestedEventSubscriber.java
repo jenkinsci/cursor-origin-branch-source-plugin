@@ -12,14 +12,14 @@ import java.util.Optional;
 import java.util.logging.Logger;
 
 /**
- * Handles check-run webhook events from Cursor Origin.
+ * Handles check-run webhook events from Grok Origin.
  *
  * <p>When Origin fires {@code repository.check_run.rerequested} it means a user clicked "Re-run"
  * on a check run. The {@code checkRun.externalId} in the payload is the Jenkins run's
  * externalizable ID (set by {@link OriginChecksPublisher}), which lets us locate the original
  * build and delegate scheduling to the first {@link OriginCheckRerunHandler} that claims it.
  *
- * <p>A verified signature only establishes that Cursor Origin sent the delivery, not that the
+ * <p>A verified signature only establishes that Grok Origin sent the delivery, not that the
  * {@code externalId} it carries belongs to the repository the event names. Since anyone able to
  * create a check run can choose its {@code externalId}, the run this resolves to is only rerun once
  * its {@link OriginSCMSource} is confirmed to track the repository the event was fired for.
